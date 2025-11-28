@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_mcp_3d_relief"
+version = "1.0.0"
+description = "MCP server that converts 2D images into 3D relief models in STL format"
+authors = [
+    {name = "Bigchx", email = "bigchx@example.com"}
+]
+dependencies = [
+    "numpy>=1.20.0",
+    "pillow>=8.0.0", 
+    "opencv-python>=4.5.0",
+    "asyncio>=3.4.3",
+    "fastapi>=0.68.0",
+    "uvicorn>=0.15.0",
+    "python-multipart>=0.0.5",
+    "fastmcp>=2.2.2",
+    "aiohttp>=3.8.2"
+]
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+
+[project.scripts]
+iflow-mcp_mcp_3d_relief = "mcp_3d_relief.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcp_3d_relief"]
+
+[project.urls]
+Homepage = "https://github.com/iflow-mcp/mcp_3d_relief"
+Repository = "https://github.com/iflow-mcp/mcp_3d_relief"

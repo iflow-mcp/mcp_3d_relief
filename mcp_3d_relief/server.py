@@ -5,7 +5,7 @@ from fastapi import FastAPI, Form
 from fastmcp import FastMCP
 from pydantic import Field
 
-from relief import relief
+from .relief import relief
 
 app = FastAPI(title="STL 3D RELIEF MCP Server")
 
@@ -57,5 +57,8 @@ async def convert_image(
 
 mcp = FastMCP.from_fastapi(app, "mcp_3d_relief")
 
-if __name__ == "__main__":
+def main():
     mcp.run(transport="stdio")
+
+if __name__ == "__main__":
+    main()
